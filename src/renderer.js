@@ -1,0 +1,1 @@
+document.getElementById("updates").addEventListener("click", () => window.dustyLauncher.openReleases());

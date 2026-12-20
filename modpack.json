@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "minecraft": "1.20.1",
+  "loader": "Forge",
+  "archiveUrl": "https://github.com/maticraftsam/DUSTY-GAMES-LAUNCHER/releases/download/modpack-1.0.0/paladares-1.0.0.zip",
+  "archiveSha256": "0b9c49d9467afa8469584c2b784202dedc12cad871407a04195da467fd498866",
+  "note": "The release asset must be uploaded with this exact filename before installation can work."
+}

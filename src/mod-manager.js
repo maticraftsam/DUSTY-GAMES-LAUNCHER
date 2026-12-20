@@ -35,8 +35,19 @@ async function installMods(onStatus) {
   const modsDir = path.join(gameDir, "mods");
   fs.mkdirSync(modsDir, { recursive: true });
   const archive = path.join(gameDir, "modpack-download.zip");
+  onStatus("Obteniendo enlace de MediaFire…");
+  let downloadUrl = manifest.archiveUrl;
+  if (manifest.archivePageUrl) {
+    const pageResponse = await fetch(manifest.archivePageUrl);
+    if (!pageResponse.ok) throw new Error("No se pudo abrir la página de MediaFire.");
+    const html = await pageResponse.text();
+    const match = html.match(/<a[^>]+id=["']downloadButton["'][^>]+href=["']([^"']+)["']/i)
+      || html.match(/<a[^>]+href=["']([^"']+)["'][^>]+id=["']downloadButton["']/i);
+    if (!match) throw new Error("MediaFire no proporcionó un enlace directo. Inténtalo de nuevo más tarde.");
+    downloadUrl = match[1].replace(/&amp;/g, "&");
+  }
   onStatus("Descargando modpack " + manifest.version + "…");
-  await get(manifest.archiveUrl, archive);
+  await get(downloadUrl, archive);
   const digest = crypto.createHash("sha256").update(fs.readFileSync(archive)).digest("hex");
   if (digest !== manifest.archiveSha256) {
     fs.rmSync(archive, { force: true });
